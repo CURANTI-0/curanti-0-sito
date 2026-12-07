@@ -1034,3 +1034,31 @@ section{ padding: clamp(50px, 7vw, 90px) 0; }
   .event-float{ left: 12px; right: 12px; bottom: 12px; }
 }
 .event-past .event-poster{ filter: grayscale(.4); }
+
+/* ---------------- Eventi: foto e video della serata ---------------- */
+.event-media{ margin-top: clamp(40px, 6vw, 72px); scroll-margin-top: 90px; }
+.event-videos{
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 14px;
+  margin-top: 22px;
+}
+.event-video{ margin: 0; }
+.event-video video{
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  display: block;
+  border-radius: var(--radius-sm);
+  background: #000;
+  object-fit: cover;
+}
+.event-video figcaption{
+  font-family: var(--font-mono);
+  font-size: .78rem;
+  margin-top: 8px;
+  opacity: .8;
+}
+@media (max-width: 600px){
+  .event-media .gallery-grid,
+  .event-videos{ grid-template-columns: repeat(2, 1fr); gap: 10px; }
+}
