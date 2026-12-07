@@ -22,7 +22,9 @@ document.addEventListener('DOMContentLoaded', () => {
           io.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.12 });
+    }, { threshold: 0, rootMargin: '0px 0px -10% 0px' });
+    // Nota: soglia 0 + margine, così anche i blocchi molto alti (es. la galleria
+    // su telefono, più alta dello schermo) vengono rivelati appena entrano in vista.
     revealEls.forEach(el => io.observe(el));
   } else {
     revealEls.forEach(el => el.classList.add('in'));
